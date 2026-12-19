@@ -17,6 +17,7 @@ info:
   - Status | 진행 중 (1차 실험 준비)
   - Team | PARROT(데이터사이언스 학회) × MECHA(기계공학 학회) 연합 · 소프트웨어 팀
 links:
+  - Final presentation PDF | https://juehee.github.io/files/drone/drone-final-presentation-team3.pdf
   - MECHA × PARROT guideline (Notion) | https://app.notion.com/p/MECHA-PARROT-3d10b009e7bd812aa446f8e3e00f18ce
   - GitHub (team) | https://github.com/Zero-woo/drone-fire-detection
   - Reference — 운영진으로 기획할 때 만든 예시 | https://github.com/adeomise/AnomalyDetection
@@ -95,6 +96,41 @@ YOLOv8n은 비교적 가벼운 모델이라, 드론처럼 연산 자원이 제�
 - **2차 실험** — 화면에 불이 보이면 불을 화면 가운데로 맞추도록 자동으로 이동한 뒤 자동 투하. 영상 지연 때문에 드론이 불을 지나쳤다가 흔들릴 수 있어, 천천히 조금씩 움직이고 불을 놓치면 바로 멈추도록 설계합니다.
 
 지금은 1차 실험을 앞두고 있습니다.
+
+## Build & Test
+
+조립부터 투하 장치 장착, 탐지 확인까지 기체가 완성되어 간 과정입니다.
+
+![F450 프레임에 모터와 변속기, 배선을 연결하는 조립 과정 (9/21)](https://juehee.github.io/files/drone/01-assembly.jpg)
+![위에서 본 조립 과정 — 프레임 중앙판을 맞추는 모습 (9/21)](https://juehee.github.io/files/drone/02-assembly-top.jpg)
+![프로펠러까지 달아 완성한 기체 (10/1)](https://juehee.github.io/files/drone/03-drone-built.jpg)
+
+![물풍선 투하용 서보 모터를 연결한 기체 (11/20)](https://juehee.github.io/files/drone/04-servo-mount.jpg)
+![기체를 들고 노트북 화면으로 불 감지를 확인하는 실내 테스트 (11/20)](https://juehee.github.io/files/drone/05-indoor-detect-test.jpg)
+![투하 장치에 물풍선을 처음 다는 모습 (11/27)](https://juehee.github.io/files/drone/06-balloon-attach.jpg)
+
+![물풍선을 달고 비행 준비를 마친 기체 (12/2)](https://juehee.github.io/files/drone/07-drone-with-balloon.jpg)
+![기체에 단 카메라로 라이터 불꽃을 비춰 탐지를 확인 (12/2)](https://juehee.github.io/files/drone/08-dronecam-lighter-detect.jpg)
+![노트북 화면에 smoke 0.68 · fire 0.55로 표시된 실시간 탐지 (12/2)](https://juehee.github.io/files/drone/09-laptop-realtime-detect.jpg)
+
+## Demo
+
+![운동장에서 조종자가 수동 비행으로 기체 안정성을 확인 (11/5)](https://juehee.github.io/files/drone/v1-field-flight.mp4)
+![물풍선을 달고 진행한 첫 투하 실험 (11/27)](https://juehee.github.io/files/drone/v2-drop-test.mp4)
+
+![기체 카메라 영상을 노트북에서 받아 실시간으로 분석](https://juehee.github.io/files/drone/v3-dronecam-realtime.mp4)
+![투하 직전, 화면 속 불꽃을 b-box로 감지](https://juehee.github.io/files/drone/v4-detect-before-drop.mp4)
+![최종 시연 — 물풍선 투하](https://juehee.github.io/files/drone/v5-balloon-drop-demo.mp4)
+
+## Final Presentation
+
+3조 최종 발표 자료 — AI 기반 화재 탐지 및 소화 페이로드 투하 드론 (2026.09–11). 위쪽 링크의 **Final presentation PDF**에서 볼 수 있습니다.
+
+- **최종 모델 E6** (YOLOv8n · 입력 해상도 800 · 100 epoch) — 테스트 기준 Precision 77.73%, Recall 72.81%, mAP50 78.52%, mAP50–95 45.71%
+- **해상도 비교** — 640에서 800으로 높이자 mAP50–95가 0.55%p 올랐지만, 학습 시간은 약 46% 늘었습니다 (E6 15시간 30분).
+- **실시간 추론** — 스마트폰 영상을 DroidCam으로 받아 노트북 CPU(i3-1315U, OpenVINO)에서 초당 4.95장을 분석했고, 수신부터 화면 표시까지 평균 163 ms가 걸렸습니다.
+- **결과** — 기체 제작과 비행 검증, 화재 탐지 모델 학습과 실시간 탐지, 물풍선 투하 시연까지 완료했습니다.
+- **한계와 다음 단계** — 다양한 조도·거리·날씨에서의 탐지 성능과 CPU 추론 속도는 충분히 검증하지 못했습니다. GPS 모듈로 비행 안정성을 높이고, 투하 안정성과 여러 환경에서의 탐지 성능을 검증하는 것이 다음 과제입니다.
 
 ## Role
 
