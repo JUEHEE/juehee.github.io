@@ -102,6 +102,29 @@ export async function renderMarkdown(src, { resolve, figure }) {
     const t = line.trim();
     if (!t) { flushPara(); continue; }
 
+    // 코드 블록: ```로 감싼 줄은 그대로 보여 줍니다
+    if (t.startsWith("```")) {
+      flushPara();
+      const code = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith("```")) { code.push(lines[i]); i++; }
+      ensureSection().parts.push(`<pre class="code"><code>${esc(code.join("\n"))}</code></pre>`);
+      continue;
+    }
+
+    // 표: | a | b | 다음 줄이 | --- | --- | 이면 표로 만듭니다
+    if (t.startsWith("|") && i + 1 < lines.length && /^\|?\s*:?-{3,}/.test(lines[i + 1].trim())) {
+      flushPara();
+      const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const head = cells(t);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) { rows.push(cells(lines[i])); i++; }
+      i--;
+      ensureSection().parts.push(`<div class="tbl"><table><thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+      continue;
+    }
+
     // 미디어: 빈 줄 없이 이어진 미디어 줄은 한 줄(row)로 묶습니다
     // "aside": 섹션 제목([ ... ]) 아래 왼쪽 빈 칸에 작게 넣는 사진 — 섹션은 끊지 않음
     if (MEDIA_LINE.test(t) && /\baside\b/i.test(t.match(MEDIA_LINE)[3] || "")) {
