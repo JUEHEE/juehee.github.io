@@ -20,6 +20,7 @@ links:
   - 기획서 PDF | 바당패스 기획서.pdf
   - Demo | https://badangpass.vercel.app/
   - Competition | https://daker.ai/public/hackathons/jeju-ai-bigdata-agent-challenge
+  - Lv.2 스터디 페이지 | https://juehee.github.io/works/parrot-lv2-study/
 ---
 
 ![바당패스 대시보드 — 품목별 지원 가능성, 가격 추이, 신청 조건과 채팅을 한 화면에](cover.jpg "full")
