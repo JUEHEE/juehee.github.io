@@ -4,7 +4,7 @@ title_ko: 바당패스 — 제주 농산물 물류비 지원 예측 AI Agent
 subtitle: Jeju AI·Big Data AI Agent Challenge · Team 앵앵
 slug: parrot-jeju-agent
 year: 2026
-period: 2026.10–11
+period: 2026-2 (스터디) · 공모전 2026.10–11
 role: Data analysis · Frontend (dashboard UI)
 team: 5
 tools: Python, pandas, EWM nowcast, FastAPI, HTML·JS, Figma
